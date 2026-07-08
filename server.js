@@ -1,0 +1,33 @@
+const express = require("express");
+const app = express();
+
+require("dotenv").config();
+
+const cors = require("cors");
+const dbConnect = require("./db");
+dbConnect();
+
+const userRouter = require("./routes/user.routes");
+const otpRouter = require("./routes/otp.routes");
+const authRouter = require("./routes/auth.routes")
+const doctorRouter = require("./routes/doctor.routes");
+const userAutheticate = require("./middlewares/auth.middleware");
+
+
+
+app.use(cors());
+app.use(express.urlencoded({extended: false}));
+app.use(express.json());
+app.use(express.static(__dirname + "/public"));
+
+app.use("/user", userRouter);
+app.use("/otp", otpRouter);
+app.use("/auth", authRouter);
+app.use("/doctor",userAutheticate, doctorRouter);
+//app.use("/doctor/dr", doctorRouter);
+
+
+app.listen(3300, () => {
+    console.log("Server running on port 3300");
+});
+
