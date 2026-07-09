@@ -11,7 +11,9 @@ const userRouter = require("./routes/user.routes");
 const otpRouter = require("./routes/otp.routes");
 const authRouter = require("./routes/auth.routes")
 const doctorRouter = require("./routes/doctor.routes");
+const appointmentRoouter = require("./routes/appointment.routes");
 const userAutheticate = require("./middlewares/auth.middleware");
+const { use } = require("react");
 
 
 
@@ -24,8 +26,7 @@ app.use("/user", userRouter);
 app.use("/otp", otpRouter);
 app.use("/auth", authRouter);
 app.use("/doctor",userAutheticate, doctorRouter);
-//app.use("/doctor/dr", doctorRouter);
-
+app.use("/appointment",userAutheticate, appointmentRoouter);
 
 app.listen(3300, () => {
     console.log("Server running on port 3300");

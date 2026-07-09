@@ -8,7 +8,7 @@ const getDoctor = async (req, res) => {
             search = "",
             location = "",
             page = 1,
-            limit = 15
+            limit = 21
         } = req.query;
 
         const query = {};
@@ -60,6 +60,25 @@ const getDoctor = async (req, res) => {
 
 };
 
+const getDoctorById = async (req, res) => {
+    try {
+        const doctor = await DoctorModel.findById(req.params.id);
+
+        if (!doctor) {
+            return res.status(404).json({
+                message: "Doctor not found",
+            });
+        }
+
+        res.json(doctor);
+    } catch (err) {
+        res.status(500).json({
+            message: err.message,
+        });
+    }
+};
+
 module.exports = {
     getDoctor,
+    getDoctorById,
 };
