@@ -7,6 +7,10 @@ const getDoctor = async (req, res) => {
         const {
             search = "",
             location = "",
+            gender = "",
+            experience = 0,
+            fee = "",
+            sortBy,
             page = 1,
             limit = 21
         } = req.query;
@@ -37,7 +41,60 @@ const getDoctor = async (req, res) => {
             ];
         }
 
+        if (gender) {
+            query.gender = gender;
+        }
+
+        if (experience) {
+            query.experience = { $gte: Number(experience) };
+        }
+
+        if (fee === "0-500") {
+            query.consultationFee = {
+                $gte: 0,
+                $lte: 500,
+            };
+        }
+
+        if (fee === "500+") {
+            query.consultationFee = {
+                $gt: 500,
+            };
+        }
+
+        if (fee === "1000+") {
+            query.consultationFee = {
+                $gt: 1000,
+            };
+        }
+
+        if (fee === "1300+") {
+            query.consultationFee = {
+                $gt: 1300,
+            };
+        }
+
+        let sort = {};
+
+        switch (sortBy) {
+            case "experienceHigh":
+                sort = { experience: -1 };
+                break;
+
+            case "feeHigh":
+                sort = { consultationFee: -1 };
+                break;
+
+            case "feeLow":
+                sort = { consultationFee: 1 };
+                break;
+
+            default:
+                sort = {};
+        }
+
         const doctors = await DoctorModel.find(query)
+            .sort(sort)
             .skip((page - 1) * limit)
             .limit(Number(limit));
 
