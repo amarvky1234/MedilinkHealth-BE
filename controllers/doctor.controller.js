@@ -135,7 +135,89 @@ const getDoctorById = async (req, res) => {
     }
 };
 
+const searchDoctors = async (req, res) => {
+    const { search = "", location = "" } = req.query;
+
+    const query = {};
+
+    if (search) {
+        query.$or = [
+            {
+                name: {
+                    $regex: search,
+                    $options: "i",
+                },
+            },
+            {
+                specialization: {
+                    $regex: search,
+                    $options: "i",
+                },
+            },
+        ];
+    }
+
+    if (location) {
+        query.city = {
+            $regex: `^${location}$`,
+            $options: "i",
+        };
+    }
+
+    const doctors = await DoctorModel
+        .find(query);
+
+    res.json({
+        doctors,
+    });
+};
+
+
+const addDoctor = async (req, res) => {
+
+    try {
+
+        const doctor = new DoctorModel({
+            name: req.body.name,
+            email: req.body.email,
+            phone: req.body.phone,
+            specialization: req.body.specialization,
+            experience: req.body.experience,
+            qualification: req.body.qualification,
+            hospital: req.body.hospital,
+            city: req.body.city,
+            consultationFee: req.body.consultationFee,
+            gender: req.body.gender,
+            photo: req.file
+                ? `/uploads/${req.file.filename}`
+                : "",
+        });
+
+        await doctor.save();
+
+        res.status(201).json({
+            success: true,
+            message: "Doctor registered successfully",
+            doctor,
+        });
+
+    } catch (err) {
+
+        console.log(err);
+
+        res.status(500).json({
+            success: false,
+            message: err.message,
+        });
+
+    }
+
+};
+
+
 module.exports = {
     getDoctor,
     getDoctorById,
+    searchDoctors,
+    addDoctor
 };

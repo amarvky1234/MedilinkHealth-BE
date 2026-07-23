@@ -10,6 +10,8 @@ const doctorSchema = new mongoose.Schema({
     hospital: String,
     city: String,
     consultationFee: Number,
+    photo: String,
+    gender: String,
 })
 
 // Indexes

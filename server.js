@@ -15,6 +15,9 @@ const appointmentRoouter = require("./routes/appointment.routes");
 const userAutheticate = require("./middlewares/auth.middleware");
 const { use } = require("react");
 
+//for upload images
+const path = require("path");
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 
 app.use(cors());
@@ -25,7 +28,7 @@ app.use(express.static(__dirname + "/public"));
 app.use("/user", userRouter);
 app.use("/otp", otpRouter);
 app.use("/auth", authRouter);
-app.use("/doctor",userAutheticate, doctorRouter);
+app.use("/doctor", doctorRouter);
 app.use("/appointment",userAutheticate, appointmentRoouter);
 
 app.listen(3300, () => {
