@@ -2,6 +2,8 @@ const express = require("express");
 const app = express();
 
 require("dotenv").config();
+// console.log("Google Client ID:", process.env.GOOGLE_CLIENT_ID);
+// console.log("Redirect URI:", process.env.GOOGLE_REDIRECT_URI);
 
 const cors = require("cors");
 const dbConnect = require("./db");
@@ -12,7 +14,7 @@ const otpRouter = require("./routes/otp.routes");
 const authRouter = require("./routes/auth.routes")
 const doctorRouter = require("./routes/doctor.routes");
 const appointmentRoouter = require("./routes/appointment.routes");
-const userAutheticate = require("./middlewares/auth.middleware");
+const googleRouter = require("./routes/google.routes");
 const { use } = require("react");
 
 //for upload images
@@ -29,7 +31,8 @@ app.use("/user", userRouter);
 app.use("/otp", otpRouter);
 app.use("/auth", authRouter);
 app.use("/doctor", doctorRouter);
-app.use("/appointment",userAutheticate, appointmentRoouter);
+app.use("/appointment", appointmentRoouter);
+app.use("/google",googleRouter);
 
 app.listen(3300, () => {
     console.log("Server running on port 3300");

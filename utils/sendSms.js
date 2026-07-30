@@ -10,21 +10,25 @@ const sendSms = async (
     doctor,
     hospital,
     date,
-    time
+    time,
+    tokenNumber,
 ) => {
+
+    const formattedPhone = phone.startsWith("+")
+    ? phone
+    : `+91${phone}`;
 
     return await client.messages.create({
 
         from: process.env.TWILIO_SMS_NUMBER,
-
-        to: phone,
-
+        to: formattedPhone,
         body: `Appointment Confirmed
 
             Doctor: ${doctor}
             Hospital: ${hospital}
             Date: ${date}
             Time: ${time}
+            TokenNo: ${tokenNumber}
 
             Thank you for booking with us.`
 

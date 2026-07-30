@@ -23,11 +23,18 @@ const appointmentSchema = new mongoose.Schema({
         type:String,
         required:true
     },
-
+    tokenNumber: {
+        type: Number,
+        required: true,
+    },
     status:{
         type:String,
         default:"Confirmed"
-    }
+    },
+    googleEventId: {
+        type: String,
+        default: ""
+    },
 
 },{timestamps:true});
 

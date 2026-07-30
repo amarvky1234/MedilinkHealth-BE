@@ -1,4 +1,5 @@
 const DoctorModel = require("../model/doctor.model");
+const UserModel = require("../model/user.model");
 
 const getDoctor = async (req, res) => {
 
@@ -174,10 +175,21 @@ const searchDoctors = async (req, res) => {
 
 
 const addDoctor = async (req, res) => {
-
     try {
+        const existingDoctor = await DoctorModel.findOne({
+            userId: req.user.id,
+        });
 
+        if (existingDoctor) {
+            return res.status(400).json({
+                success: false,
+                message: "Doctor profile already exists.",
+            });
+        }
+        
         const doctor = new DoctorModel({
+            userId: req.user.id,
+
             name: req.body.name,
             email: req.body.email,
             phone: req.body.phone,
@@ -194,6 +206,13 @@ const addDoctor = async (req, res) => {
         });
 
         await doctor.save();
+
+        await UserModel.findByIdAndUpdate(
+            req.user.id,
+            {
+                role: "doctor"
+            }
+        );
 
         res.status(201).json({
             success: true,
@@ -214,10 +233,79 @@ const addDoctor = async (req, res) => {
 
 };
 
+const getDoctorProfile = async (req, res) => {
+
+    try {
+
+        const doctor = await DoctorModel.findOne({
+            userId: req.user.id
+        });
+
+        if (!doctor) {
+
+            return res.status(404).json({
+                message: "Doctor profile not found"
+            });
+
+        }
+
+        res.json({
+            doctor
+        });
+
+    }
+
+    catch (err) {
+
+        res.status(500).json({
+            message: err.message
+        });
+
+    }
+
+};
+
+const updateSchedule = async (req, res) => {
+
+    try {
+
+        const doctor = await DoctorModel.findOne({
+            userId: req.user.id
+        });
+
+        if (!doctor) {
+            return res.status(404).json({
+                message: "Doctor not found"
+            });
+        }
+
+        doctor.workingHours = req.body.workingHours;
+        doctor.slotDuration = req.body.slotDuration;
+        doctor.workingDays = req.body.workingDays;
+        doctor.breaks = req.body.breaks;
+
+        await doctor.save();
+
+        res.json({
+            success: true,
+            doctor
+        });
+
+    } catch (err) {
+
+        res.status(500).json({
+            message: err.message
+        });
+
+    }
+
+};
 
 module.exports = {
     getDoctor,
     getDoctorById,
     searchDoctors,
-    addDoctor
+    addDoctor, 
+    getDoctorProfile,
+    updateSchedule,
 };

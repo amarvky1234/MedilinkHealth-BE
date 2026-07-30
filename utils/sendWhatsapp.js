@@ -10,27 +10,29 @@ const sendWhatsapp = async (
     doctor,
     hospital,
     date,
-    time
+    time,
+    tokenNumber
 ) => {
+
+    const formattedPhone = phone.startsWith("+")
+    ? phone
+    : `+91${phone}`;
 
     await client.messages.create({
 
         from: process.env.TWILIO_WHATSAPP_NUMBER,
 
-        to: `whatsapp:${phone}`,
+        to: `whatsapp:${formattedPhone}`,
 
         body: `✅ Appointment Confirmed
 
                 Doctor: ${doctor}
-
                 Hospital: ${hospital}
-
                 Date: ${date}
-
                 Time: ${time}
+                Token Number: ${tokenNumber}
 
                 Thank you for booking with us.`
-
     });
 
 }

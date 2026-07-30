@@ -94,7 +94,8 @@ const checkUserAuth = async (req, res) => {
 
     res.send({
         msg: "success",
-        token
+        token,
+        role: user.role,
     });
 }
 
