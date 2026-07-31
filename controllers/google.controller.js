@@ -5,7 +5,6 @@ const { google } = require("googleapis");
 const connectGoogle = async (req, res) => {
 
     try {
-
         // Find the logged-in doctor's profile
         const doctor = await DoctorModel.findOne({
             userId: req.user.id
@@ -31,9 +30,7 @@ const connectGoogle = async (req, res) => {
         res.redirect(url);
 
     } catch (err) {
-
         console.log(err);
-
         res.status(500).json({
             message: err.message
         });

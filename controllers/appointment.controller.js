@@ -6,6 +6,7 @@ const sendSms = require("../utils/sendSms");
 const generateToken = require("../utils/generateToken");
 const { createCalendarEvent } = require("../services/calendarEvent.service");
 const { checkDoctorAvailability } = require("../services/availability.service");
+const { validateDoctorSchedule } = require("../services/scheduleValidation.service");
 
 const bookAppointment = async (req, res) => {
 
@@ -44,6 +45,16 @@ const bookAppointment = async (req, res) => {
 
     // Get doctor details
     const doctor = await DoctorModel.findById(req.body.doctorId);
+
+    const schedule = validateDoctorSchedule(
+        doctor,
+        req.body.appointmentDate,
+        req.body.appointmentTime
+    );
+
+    if (!schedule.success) {
+        return res.status(400).json(schedule);
+    }
 
     if (doctor.googleConnected) {
         try {

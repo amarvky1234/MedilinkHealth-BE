@@ -1,8 +1,8 @@
 const jwt = require("jsonwebtoken");
 
 const userAutheticate = (req, res, next) => {
-    console.log(req.headers);
-    console.log(req.query);
+    // console.log(req.headers);
+    // console.log(req.query);
     let token = "";
 
     const authHeader = req.headers.authorization;
